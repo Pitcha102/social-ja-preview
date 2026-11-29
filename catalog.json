@@ -3092,5 +3092,55 @@
       }
     ],
     "updatedAt": "2026-11-29T07:07:59.266Z"
+  },
+  {
+    "id": "8a8230bc-8c47-4d9c-99c2-28ada8d522dc",
+    "title": "สิ่งแวดล้อมรอบตัวเรา",
+    "grade": 2,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/01.png",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/02.png",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/03.png",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/04.png",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/05.png",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/06.png",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/07.png",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/08.png",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/09.png",
+        "name": "ตัวอย่างสื่อ 8"
+      },
+      {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/10.png",
+        "name": "ตัวอย่างสื่อ 9"
+      }
+    ],
+    "updatedAt": "2026-11-29T07:13:38.639Z"
   }
 ]
