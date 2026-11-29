@@ -3042,5 +3042,55 @@
     "subject": 3,
     "title": "การรวมกลุ่มทางเศรษฐกิจในท้องถิ่น",
     "updatedAt": "2026-11-21T10:32:45.585Z"
+  },
+  {
+    "id": "ef83687d-51ab-4eec-982d-799dba4fd483",
+    "title": "ตำแหน่ง ทิศ แผนผัง",
+    "grade": 1,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/01.png",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/02.png",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/03.png",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/04.png",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/05.png",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/06.png",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/07.png",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/08.png",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/09.png",
+        "name": "ตัวอย่างสื่อ 8"
+      },
+      {
+        "url": "./previews/ef83687d-51ab-4eec-982d-799dba4fd483/10.png",
+        "name": "ตัวอย่างสื่อ 9"
+      }
+    ],
+    "updatedAt": "2026-11-29T07:07:59.266Z"
   }
 ]
