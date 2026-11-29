@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: https:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>ห้องจัดสื่อ | สังคมจ๋าพี่มาแล้ว</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3e9;color:#173d29;font:16px/1.6 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:32px 16px}nav{display:flex;justify-content:space-between;gap:12px}a{color:#206344}h1{font-size:clamp(27px,5vw,42px);margin-bottom:0}form{padding:clamp(16px,4vw,30px);background:white;border:1px solid #dedfd1;border-radius:20px}label{display:block;font-weight:700;margin:15px 0 4px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #a7b5aa;border-radius:9px;padding:9px;color:inherit;background:white}textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:1px solid #a7b5aa;background:#f3f6ee;color:#173d29;border-radius:8px;padding:5px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button[type=submit]{background:#206344;color:white;padding:9px 16px}small{display:block;color:#475b4b}ol{padding:0;list-style:none}li{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #dedfd1;padding:8px 0}li img{width:70px;height:48px;object-fit:contain}li span{overflow-wrap:anywhere}.controls{display:flex;gap:4px;flex-wrap:wrap}#status{min-height:1.6em;white-space:pre-wrap}#status.error{color:#8b251a}@media(max-width:440px){li{grid-template-columns:56px 1fr}li img{width:56px}.controls{grid-column:2}}
@@ -19,6 +19,15 @@
 <input id="token" type="password" autocomplete="off" required aria-describedby="token-help">
 <small id="token-help">ใช้ Fine-grained token สำหรับคลัง social-ja-preview และสิทธิ์ Contents แบบ Read and write โทเคนใช้ในแท็บนี้และส่งให้ API ของ GitHub เพื่อบันทึกชุดสื่อ</small>
 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">สร้างโทเคน GitHub</a>
+<section aria-label="จัดการชุดเดิม">
+<label for="searchSets">แก้ไขชุดสื่อเดิม</label>
+<input id="searchSets" type="search" placeholder="ค้นชื่อชุดสื่อ">
+<button id="loadSets" type="button">โหลดรายการชุดสื่อ</button>
+<label for="existingSets">เลือกชุดที่ต้องการแก้ไข</label>
+<select id="existingSets"><option value="">เลือกชุดสื่อ</option></select>
+<button id="editSet" type="button">เปิดชุดเพื่อแก้ไข</button>
+<button id="newSet" type="button" hidden>กลับไปเพิ่มชุดใหม่</button>
+</section>
 <label for="title">ชื่อชุดสื่อ</label>
 <input id="title" required maxlength="160">
 <div class="pair">
@@ -46,25 +55,79 @@ const status = (message, error = false) => {
   byId('status').classList.toggle('error', error);
 };
 let saving = false;
+let editing = null;
+let availableSets = [];
+function listSets() {
+  const query = byId('searchSets').value.trim().toLowerCase();
+  const options = availableSets.filter(item => item.title.toLowerCase().includes(query))
+    .map(item => new Option(item.title + ' · ป.' + item.grade + ' · ' + item.images.length + ' ภาพ · ' + item.id.slice(0, 8), item.id));
+  byId('existingSets').replaceChildren(new Option('เลือกชุดสื่อ', ''), ...options);
+}
+function clearImages() {
+  for (const {file, preview} of images) if (file) URL.revokeObjectURL(preview);
+  images.length = 0;
+}
+function refreshMode() {
+  byId('newSet').hidden = !editing;
+  byId('save').textContent = editing ? 'บันทึกการแก้ไข' : 'บันทึกชุดสื่อลง GitHub';
+  renderImages();
+}
+byId('searchSets').addEventListener('input', listSets);
+byId('loadSets').addEventListener('click', async () => {
+  const token = byId('token').value.trim();
+  if (!token) return status('ใส่โทเคน GitHub ก่อนโหลดรายการค่ะ', true);
+  const button = byId('loadSets');
+  button.disabled = true;
+  try {
+    availableSets = decodeCatalog(await request(token, '/contents/catalog.json?ref=main'));
+    listSets();
+    status('โหลดรายการ ' + availableSets.length + ' ชุดแล้วค่ะ');
+  } catch (error) {
+    status(error.message, true);
+  } finally {
+    button.disabled = saving;
+  }
+});
+byId('editSet').addEventListener('click', () => {
+  const item = availableSets.find(item => item.id === byId('existingSets').value);
+  if (!item) return status('เลือกชุดสื่อที่ต้องการแก้ไขก่อนค่ะ', true);
+  if ((images.length || byId('title').value) && !confirm('เปิดชุดอื่นและทิ้งข้อมูลที่ยังไม่ได้บันทึก?')) return;
+  clearImages();
+  pendingId = undefined;
+  editing = item;
+  for (const field of ['title', 'grade', 'subject', 'description']) byId(field).value = item[field] ?? '';
+  for (const image of item.images) images.push({original:image, preview:image.url, label:image.name || 'ภาพตัวอย่าง'});
+  refreshMode();
+  status('กำลังแก้ไข: ' + item.title);
+});
+byId('newSet').addEventListener('click', () => {
+  if (!confirm('กลับไปเพิ่มชุดใหม่และทิ้งข้อมูลที่ยังไม่ได้บันทึก?')) return;
+  editing = null;
+  clearImages();
+  byId('title').value = '';
+  byId('description').value = '';
+  refreshMode();
+  status('');
+});
 function renderImages() {
-  byId('images').replaceChildren(...images.map(({file, preview}, index) => {
+  byId('images').replaceChildren(...images.map(({file, preview, label = file?.name}, index) => {
     const row = document.createElement('li');
     const image = document.createElement('img');
     image.src = preview;
     image.alt = '';
     const name = document.createElement('span');
-    name.textContent = (index === 0 ? 'ปก • ' : (index + 1) + ' • ') + file.name;
+    name.textContent = (index === 0 ? 'ปก • ' : (index + 1) + ' • ') + label;
     const controls = document.createElement('div');
     controls.className = 'controls';
     for (const [label, action, disabled] of [
       ['ขึ้น', () => moveImage(index, -1), index === 0],
       ['ลง', () => moveImage(index, 1), index === images.length - 1],
-      ['นำออก', () => { URL.revokeObjectURL(preview); images.splice(index, 1); renderImages(); }, false],
+      ['นำออก', () => { if (file) URL.revokeObjectURL(preview); images.splice(index, 1); renderImages(); }, false],
     ]) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
-      button.setAttribute('aria-label', label + ' ' + file.name);
+      button.setAttribute('aria-label', label + ' ' + (file?.name || images[index].label));
       button.disabled = saving || disabled;
       button.addEventListener('click', action);
       controls.append(button);
@@ -174,6 +237,12 @@ async function request(token, path, method = 'GET', body) {
   }
   return response.json();
 }
+function decodeCatalog(entry) {
+  const decoded = Uint8Array.from(atob(entry.content), char => char.charCodeAt(0));
+  const catalog = JSON.parse(new TextDecoder().decode(decoded));
+  if (!Array.isArray(catalog)) throw new Error('รูปแบบไฟล์รายการสื่อไม่ถูกต้อง');
+  return catalog;
+}
 async function savePreview(token, item) {
   const api = (path, method, body) => request(token, path, method, body);
   const branch = await api('/git/ref/heads/main');
@@ -182,23 +251,30 @@ async function savePreview(token, item) {
     api('/contents/catalog.json?ref=' + parent),
     api('/git/commits/' + parent),
   ]);
-  const decoded = Uint8Array.from(atob(entry.content), char => char.charCodeAt(0));
-  const catalog = JSON.parse(new TextDecoder().decode(decoded));
-  if (!Array.isArray(catalog)) throw new Error('รูปแบบไฟล์รายการสื่อไม่ถูกต้อง');
-  if (catalog.some(existing => existing.id === item.id)) return;
+  const catalog = decodeCatalog(entry);
+  const existingIndex = catalog.findIndex(existing => existing.id === item.id);
+  if (editing && (existingIndex < 0 || JSON.stringify(catalog[existingIndex]) !== JSON.stringify(editing))) {
+    throw new Error('ชุดนี้ถูกเปลี่ยนจากที่อื่น กรุณาโหลดรายการและเปิดชุดใหม่อีกครั้ง');
+  }
+  if (!editing && existingIndex >= 0) return;
   const tree = [];
-  for (const [index, {file}] of images.entries()) {
+  for (const [index, {file, original}] of images.entries()) {
+    if (original) {
+      item.images.push(original);
+      continue;
+    }
     status('กำลังส่งภาพ ' + (index + 1) + ' จาก ' + images.length);
     const filename = String(index + 1).padStart(2, '0') + '.jpg';
-    const path = 'previews/' + item.id + '/' + filename;
+    const path = 'previews/' + item.id + '/' + (editing ? crypto.randomUUID() + '-' : '') + filename;
     const {sha} = await api('/git/blobs', 'POST', {encoding:'base64', content:await encodeFile(await watermarkImage(file))});
     tree.push({path, mode:'100644', type:'blob', sha});
     item.images.push({url:'./' + path, name:index === 0 ? 'ปกชุดสื่อ' : 'ตัวอย่างสื่อ ' + index});
   }
-  catalog.push(item);
+  if (editing) catalog[existingIndex] = {...catalog[existingIndex], ...item};
+  else catalog.push(item);
   tree.push({path:'catalog.json', mode:'100644', type:'blob', content:JSON.stringify(catalog, null, 2) + '\n'});
   const revision = await api('/git/trees', 'POST', {base_tree:current.tree.sha, tree});
-  const commit = await api('/git/commits', 'POST', {message:'เพิ่มชุดตัวอย่าง: ' + item.title, tree:revision.sha, parents:[parent]});
+  const commit = await api('/git/commits', 'POST', {message:(editing ? 'แก้ไขชุดตัวอย่าง: ' : 'เพิ่มชุดตัวอย่าง: ') + item.title, tree:revision.sha, parents:[parent]});
   await api('/git/refs/heads/main', 'PATCH', {sha:commit.sha, force:false});
 }
 let pendingId;
@@ -213,19 +289,23 @@ byId('editor').addEventListener('submit', async event => {
   }
   pendingId ||= crypto.randomUUID();
   const item = {
-    id:pendingId, title, grade:Number(byId('grade').value), subject:Number(byId('subject').value),
+    id:editing?.id || pendingId, title, grade:Number(byId('grade').value), subject:Number(byId('subject').value),
     description:byId('description').value.trim(), images:[], updatedAt:new Date().toISOString(),
   };
   saving = true;
-  const fields = [...event.currentTarget.querySelectorAll('input, select, textarea, #save')];
+  const fields = [...event.currentTarget.querySelectorAll('input, select, textarea, button')];
   fields.forEach(field => { field.disabled = true; });
   renderImages();
   status('กำลังตรวจสิทธิ์และอ่านรายการสื่อ');
   try {
     await savePreview(token, item);
     pendingId = undefined;
-    for (const {preview} of images) URL.revokeObjectURL(preview);
-    images.length = 0;
+    clearImages();
+    if (editing) {
+      availableSets = availableSets.map(existing => existing.id === item.id ? {...existing, ...item} : existing);
+      listSets();
+    }
+    editing = null;
     byId('title').value = '';
     byId('description').value = '';
     status('บันทึกชุดสื่อแล้วค่ะ รอ GitHub Pages เผยแพร่ ตรวจได้จากลิงก์ “สถานะเผยแพร่”');
@@ -234,7 +314,7 @@ byId('editor').addEventListener('submit', async event => {
   } finally {
     saving = false;
     fields.forEach(field => { field.disabled = false; });
-    renderImages();
+    refreshMode();
   }
 });
 </script>
