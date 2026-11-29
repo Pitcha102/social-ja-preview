@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>ห้องจัดสื่อ | สังคมจ๋าพี่มาแล้ว</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3e9;color:#173d29;font:16px/1.6 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:32px 16px}nav{display:flex;justify-content:space-between;gap:12px}a{color:#206344}h1{font-size:clamp(27px,5vw,42px);margin-bottom:0}form{padding:clamp(16px,4vw,30px);background:white;border:1px solid #dedfd1;border-radius:20px}label{display:block;font-weight:700;margin:15px 0 4px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #a7b5aa;border-radius:9px;padding:9px;color:inherit;background:white}textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:1px solid #a7b5aa;background:#f3f6ee;color:#173d29;border-radius:8px;padding:5px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button[type=submit]{background:#206344;color:white;padding:9px 16px}small{display:block;color:#475b4b}ol{padding:0;list-style:none}li{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #dedfd1;padding:8px 0}li img{width:70px;height:48px;object-fit:contain}li span{overflow-wrap:anywhere}.controls{display:flex;gap:4px;flex-wrap:wrap}#status{min-height:1.6em;white-space:pre-wrap}#status.error{color:#8b251a}@media(max-width:440px){li{grid-template-columns:56px 1fr}li img{width:56px}.controls{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← เว็บตัวอย่าง</a><a href="https://github.com/Pitcha102/social-ja-preview/actions">สถานะเผยแพร่</a></nav>
+<h1>ห้องจัดสื่อ GitHub</h1>
+<p>เพิ่มชุดตัวอย่างลงเว็บสังคมจ๋าพี่มาแล้ว</p>
+<form id="editor">
+<label for="token">โทเคน GitHub</label>
+<input id="token" type="password" autocomplete="off" required aria-describedby="token-help">
+<small id="token-help">ใช้ Fine-grained token สำหรับคลัง social-ja-preview และสิทธิ์ Contents แบบ Read and write โทเคนใช้ในแท็บนี้และส่งให้ API ของ GitHub เพื่อบันทึกชุดสื่อ</small>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">สร้างโทเคน GitHub</a>
+<label for="title">ชื่อชุดสื่อ</label>
+<input id="title" required maxlength="160">
+<div class="pair">
+<div><label for="grade">ระดับชั้น</label><select id="grade"><option value="1">ป.1</option><option value="2">ป.2</option><option value="3">ป.3</option><option value="4">ป.4</option><option value="5">ป.5</option><option value="6">ป.6</option></select></div>
+<div><label for="subject">สาระการเรียนรู้</label><select id="subject"><option value="1">ศาสนา</option><option value="2">หน้าที่พลเมือง</option><option value="3">เศรษฐศาสตร์</option><option value="4">ภูมิศาสตร์</option><option value="5">ประวัติศาสตร์</option></select></div>
+</div>
+<label for="description">คำอธิบาย</label>
+<textarea id="description" rows="3" maxlength="1200"></textarea>
+<label for="files">ภาพปกและภาพตัวอย่าง</label>
+<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="file-help">
+<small id="file-help">ภาพแรกเป็นปก เลือกเฉพาะภาพที่ต้องการให้คนทั่วไปเปิดดู รองรับ JPG, PNG และ WebP ขนาดไม่เกิน 3 MiB ต่อภาพ</small>
+<ol id="images"></ol>
+<button id="save" type="submit">บันทึกชุดสื่อลง GitHub</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const images = [];
+const formats = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+const repo = 'https://api.github.com/repos/Pitcha102/social-ja-preview';
+const status = (message, error = false) => {
+  byId('status').textContent = message;
+  byId('status').classList.toggle('error', error);
+};
+let saving = false;
+function renderImages() {
+  byId('images').replaceChildren(...images.map(({file, preview}, index) => {
+    const row = document.createElement('li');
+    const image = document.createElement('img');
+    image.src = preview;
+    image.alt = '';
+    const name = document.createElement('span');
+    name.textContent = (index === 0 ? 'ปก • ' : (index + 1) + ' • ') + file.name;
+    const controls = document.createElement('div');
+    controls.className = 'controls';
+    for (const [label, action, disabled] of [
+      ['ขึ้น', () => moveImage(index, -1), index === 0],
+      ['ลง', () => moveImage(index, 1), index === images.length - 1],
+      ['นำออก', () => { URL.revokeObjectURL(preview); images.splice(index, 1); renderImages(); }, false],
+    ]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-label', label + ' ' + file.name);
+      button.disabled = saving || disabled;
+      button.addEventListener('click', action);
+      controls.append(button);
+    }
+    row.append(image, name, controls);
+    return row;
+  }));
+}
+function moveImage(index, offset) {
+  const next = index + offset;
+  [images[index], images[next]] = [images[next], images[index]];
+  renderImages();
+}
+byId('files').addEventListener('change', event => {
+  const skipped = [];
+  for (const file of event.target.files) {
+    if (!Object.hasOwn(formats, file.type) || !file.size || file.size > 3 * 1024 * 1024) {
+      skipped.push(file.name);
+      continue;
+    }
+    if (images.length >= 30) {
+      skipped.push(file.name);
+      continue;
+    }
+    images.push({file, preview: URL.createObjectURL(file)});
+  }
+  event.target.value = '';
+  status(skipped.length ? 'ข้ามภาพที่ชนิดไฟล์หรือขนาดไม่รองรับ หรือเกิน 30 ภาพต่อชุด\n' + skipped.join(', ') : '', !!skipped.length);
+  renderImages();
+});
+function encodeFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('อ่านภาพไม่ได้ กรุณาเลือกภาพใหม่'));
+    reader.readAsDataURL(file);
+  });
+}
+async function request(token, path, method = 'GET', body) {
+  const response = await fetch(repo + path, {
+    method, cache: 'no-store',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!response.ok) {
+    const messages = {
+      401: 'โทเคนไม่ถูกต้องหรือหมดอายุ',
+      403: 'GitHub ปฏิเสธสิทธิ์ กรุณาตรวจว่าโทเคนมีสิทธิ์ Contents แบบ Read and write ในคลังนี้',
+      404: 'GitHub ไม่พบคลังหรือไฟล์ กรุณาตรวจคลังที่เลือกตอนสร้างโทเคน',
+      409: 'มีการเปลี่ยนแปลงในคลังระหว่างบันทึก กรุณากดบันทึกอีกครั้ง',
+      422: 'GitHub บันทึกการเปลี่ยนแปลงไม่ได้ หากมีการอัปจากอีกหน้าต่าง ให้กดบันทึกอีกครั้ง',
+    };
+    throw new Error(messages[response.status] || 'GitHub ตอบกลับด้วยรหัส ' + response.status);
+  }
+  return response.json();
+}
+async function savePreview(token, item) {
+  const api = (path, method, body) => request(token, path, method, body);
+  const branch = await api('/git/ref/heads/main');
+  const parent = branch.object.sha;
+  const [entry, current] = await Promise.all([
+    api('/contents/catalog.json?ref=' + parent),
+    api('/git/commits/' + parent),
+  ]);
+  const decoded = Uint8Array.from(atob(entry.content), char => char.charCodeAt(0));
+  const catalog = JSON.parse(new TextDecoder().decode(decoded));
+  if (!Array.isArray(catalog)) throw new Error('รูปแบบไฟล์รายการสื่อไม่ถูกต้อง');
+  if (catalog.some(existing => existing.id === item.id)) return;
+  const tree = [];
+  for (const [index, {file}] of images.entries()) {
+    status('กำลังส่งภาพ ' + (index + 1) + ' จาก ' + images.length);
+    const filename = String(index + 1).padStart(2, '0') + '.' + formats[file.type];
+    const path = 'previews/' + item.id + '/' + filename;
+    const {sha} = await api('/git/blobs', 'POST', {encoding:'base64', content:await encodeFile(file)});
+    tree.push({path, mode:'100644', type:'blob', sha});
+    item.images.push({url:'./' + path, name:index === 0 ? 'ปกชุดสื่อ' : 'ตัวอย่างสื่อ ' + index});
+  }
+  catalog.push(item);
+  tree.push({path:'catalog.json', mode:'100644', type:'blob', content:JSON.stringify(catalog, null, 2) + '\n'});
+  const revision = await api('/git/trees', 'POST', {base_tree:current.tree.sha, tree});
+  const commit = await api('/git/commits', 'POST', {message:'เพิ่มชุดตัวอย่าง: ' + item.title, tree:revision.sha, parents:[parent]});
+  await api('/git/refs/heads/main', 'PATCH', {sha:commit.sha, force:false});
+}
+let pendingId;
+byId('editor').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (saving) return;
+  const token = byId('token').value.trim();
+  const title = byId('title').value.trim();
+  if (!token || !title || !images.length) {
+    status('กรอกโทเคนและชื่อชุด แล้วเลือกอย่างน้อยหนึ่งภาพ', true);
+    return;
+  }
+  pendingId ||= crypto.randomUUID();
+  const item = {
+    id:pendingId, title, grade:Number(byId('grade').value), subject:Number(byId('subject').value),
+    description:byId('description').value.trim(), images:[], updatedAt:new Date().toISOString(),
+  };
+  saving = true;
+  const fields = [...event.currentTarget.querySelectorAll('input, select, textarea, #save')];
+  fields.forEach(field => { field.disabled = true; });
+  renderImages();
+  status('กำลังตรวจสิทธิ์และอ่านรายการสื่อ');
+  try {
+    await savePreview(token, item);
+    pendingId = undefined;
+    for (const {preview} of images) URL.revokeObjectURL(preview);
+    images.length = 0;
+    byId('title').value = '';
+    byId('description').value = '';
+    status('บันทึกชุดสื่อแล้วค่ะ รอ GitHub Pages เผยแพร่ ตรวจได้จากลิงก์ “สถานะเผยแพร่”');
+  } catch (error) {
+    status(error.message + '\nภาพที่เลือกยังอยู่ในฟอร์มค่ะ', true);
+  } finally {
+    saving = false;
+    fields.forEach(field => { field.disabled = false; });
+    renderImages();
+  }
+});
+</script>
+</body>
+</html>
