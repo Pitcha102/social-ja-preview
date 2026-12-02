@@ -3376,5 +3376,51 @@
       }
     ],
     "updatedAt": "2026-12-02T15:20:30.370Z"
+  },
+  {
+    "id": "ca792ac9-4bac-40bf-bb72-153d9dc80d1e",
+    "title": "ชุมชนของเรา",
+    "grade": 3,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/01.jpg",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/02.jpg",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/03.jpg",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/04.jpg",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/05.jpg",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/06.jpg",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/07.jpg",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/08.jpg",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/ca792ac9-4bac-40bf-bb72-153d9dc80d1e/09.jpg",
+        "name": "ตัวอย่างสื่อ 8"
+      }
+    ],
+    "updatedAt": "2026-12-02T15:22:00.082Z"
   }
 ]
