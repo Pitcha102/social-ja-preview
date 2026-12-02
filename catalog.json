@@ -3284,5 +3284,51 @@
       }
     ],
     "updatedAt": "2026-12-02T15:13:23.644Z"
+  },
+  {
+    "id": "456c86cf-dc31-432a-8ca3-9fa425b66f3d",
+    "title": "การใช้แผนผัง แผนที่ และรูปถ่าย",
+    "grade": 3,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/01.jpg",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/02.jpg",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/03.jpg",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/04.jpg",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/05.jpg",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/06.jpg",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/07.jpg",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/08.jpg",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/456c86cf-dc31-432a-8ca3-9fa425b66f3d/09.jpg",
+        "name": "ตัวอย่างสื่อ 8"
+      }
+    ],
+    "updatedAt": "2026-12-02T15:16:19.538Z"
   }
 ]
