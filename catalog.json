@@ -3422,5 +3422,51 @@
       }
     ],
     "updatedAt": "2026-12-02T15:22:00.082Z"
+  },
+  {
+    "id": "5a8f34d5-9b26-4125-8a0c-bdc689677db6",
+    "title": "ทักษะทางภูมิศาสตร์",
+    "grade": 5,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/01.jpg",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/02.jpg",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/03.jpg",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/04.jpg",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/05.jpg",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/06.jpg",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/07.jpg",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/08.jpg",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/5a8f34d5-9b26-4125-8a0c-bdc689677db6/09.jpg",
+        "name": "ตัวอย่างสื่อ 8"
+      }
+    ],
+    "updatedAt": "2026-12-02T15:23:20.927Z"
   }
 ]
