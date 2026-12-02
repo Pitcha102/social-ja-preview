@@ -3192,5 +3192,51 @@
       }
     ],
     "updatedAt": "2026-11-29T07:18:03.370Z"
+  },
+  {
+    "id": "f43b8cd8-5a90-48d3-a60f-3ae769f70b9f",
+    "title": "รู้จักภาษี",
+    "grade": 3,
+    "subject": 3,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/01.jpg",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/02.jpg",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/03.jpg",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/04.jpg",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/05.jpg",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/06.jpg",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/07.jpg",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/08.jpg",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/f43b8cd8-5a90-48d3-a60f-3ae769f70b9f/09.jpg",
+        "name": "ตัวอย่างสื่อ 8"
+      }
+    ],
+    "updatedAt": "2026-12-02T15:08:25.183Z"
   }
 ]
