@@ -3101,6 +3101,10 @@
     "description": "",
     "images": [
       {
+        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/10.png",
+        "name": "ตัวอย่างสื่อ 9"
+      },
+      {
         "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/01.png",
         "name": "ปกชุดสื่อ"
       },
@@ -3135,13 +3139,9 @@
       {
         "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/09.png",
         "name": "ตัวอย่างสื่อ 8"
-      },
-      {
-        "url": "./previews/8a8230bc-8c47-4d9c-99c2-28ada8d522dc/10.png",
-        "name": "ตัวอย่างสื่อ 9"
       }
     ],
-    "updatedAt": "2026-11-29T07:13:38.639Z"
+    "updatedAt": "2026-12-02T15:03:12.783Z"
   },
   {
     "id": "e6920f93-5e6e-4413-abaf-c3e7b6b77949",
