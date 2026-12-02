@@ -3330,5 +3330,51 @@
       }
     ],
     "updatedAt": "2026-12-02T15:16:19.538Z"
+  },
+  {
+    "id": "f9df12cd-6ebb-4540-991a-6bdd41ad377a",
+    "title": "เครื่องมือทางภูมิศาสตร์",
+    "grade": 2,
+    "subject": 4,
+    "description": "",
+    "images": [
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/01.jpg",
+        "name": "ปกชุดสื่อ"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/02.jpg",
+        "name": "ตัวอย่างสื่อ 1"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/03.jpg",
+        "name": "ตัวอย่างสื่อ 2"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/04.jpg",
+        "name": "ตัวอย่างสื่อ 3"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/05.jpg",
+        "name": "ตัวอย่างสื่อ 4"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/06.jpg",
+        "name": "ตัวอย่างสื่อ 5"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/07.jpg",
+        "name": "ตัวอย่างสื่อ 6"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/08.jpg",
+        "name": "ตัวอย่างสื่อ 7"
+      },
+      {
+        "url": "./previews/f9df12cd-6ebb-4540-991a-6bdd41ad377a/09.jpg",
+        "name": "ตัวอย่างสื่อ 8"
+      }
+    ],
+    "updatedAt": "2026-12-02T15:20:30.370Z"
   }
 ]
